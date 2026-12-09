@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-IN" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Browse premium tech, gaming gear, and books on Gamzug, with a simulated checkout.">
+  <meta name="theme-color" content="#090f1c">
+  <title>Gamzug | Premium tech</title>
+  <link rel="icon" href="./assets/gamzug-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./catalog.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="preview-bar"><span class="preview-dot"></span><strong>Demo storefront</strong><span class="preview-separator"></span><span>No real orders or payments</span></div>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="wordmark" href="#/" aria-label="Gamzug home">
+        <img src="./assets/gamzug-mark.svg" width="35" height="35" alt="">
+        <span>Gamzug</span>
+      </a>
+      <form class="search" id="search-form" role="search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <label class="sr-only" for="query">Search products</label>
+        <input id="query" type="search" placeholder="Search premium tech" maxlength="120" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      <nav class="header-actions" aria-label="Store controls">
+        <details class="theme-menu" id="theme-menu">
+          <summary class="header-button" id="theme-control" aria-label="Theme">
+            <span data-icon="sun"></span><span class="action-text">Theme</span><span class="theme-chevron" data-icon="chevron"></span>
+          </summary>
+          <div class="theme-options" role="group" aria-label="Visual themes">
+            <button type="button" data-theme-choice="midnight"><span class="swatch midnight"></span>Midnight</button>
+            <button type="button" data-theme-choice="aurora"><span class="swatch aurora"></span>Aurora</button>
+            <button type="button" data-theme-choice="alien"><span class="swatch alien"></span>Alien</button>
+            <button type="button" data-theme-choice="daylight"><span class="swatch daylight"></span>Daylight</button>
+          </div>
+        </details>
+        <button type="button" class="header-button" id="wishlist-control" aria-label="Wishlist, 0 items" data-action="wishlist"><span data-icon="heart"></span><span class="action-text">Wishlist</span><span class="sr-only" id="wishlist-count"></span></button>
+        <button type="button" class="header-button" id="account-control" aria-label="Demo sign-in" data-action="account">
+          <span data-icon="user"></span><span class="action-text" id="account-label">Demo sign-in</span>
+        </button>
+        <button type="button" class="header-button header-cart" id="cart-control" aria-label="Cart, 0 items" data-action="cart">
+          <span data-icon="bag"></span><span class="action-text">Cart</span><span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <a href="#/" class="wordmark footer-brand" aria-label="Gamzug home"><img src="./assets/gamzug-mark.svg" width="27" height="27" alt=""><span>Gamzug</span></a>
+      <p>Sample prices in INR. Checkout is simulated.</p>
+    </div>
+  </footer>
+  <dialog id="shop-dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="frame">Enable JavaScript to browse Gamzug and try the demo checkout.</p></noscript>
+</body>
+</html>
