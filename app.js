@@ -1,6 +1,8 @@
 "use strict";
 
 const icons = {
+  camera: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="m8 6 2-3h4l2 3"/><circle cx="12" cy="13" r="3"/>',
+  printer: '<path d="M6 8V3h12v5m0 8h3v-5a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v5h3"/><rect x="6" y="13" width="12" height="8"/><path d="M17 11h1"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',
@@ -171,6 +173,7 @@ function imageFor(product, compact = false) {
 
 function badgeFor(product) {
   if (!product.source) return '<span class="badge sample">Sample listing</span>';
+  if (product.sourceType === "retailer-feed") return '<span class="badge">Retailer-linked</span>';
   return '<span class="badge">' + icon("check") + 'Verified ' + (product.department === "Books" ? "details" : "specs") + "</span>";
 }
 
@@ -236,7 +239,7 @@ function renderCatalog(brand = null) {
 
 function matchingSource(product) {
   switch (state.source) {
-    case "verified": return Boolean(product.source);
+    case "verified": return Boolean(product.source) && product.sourceType !== "retailer-feed";
     case "samples": return !product.source;
     case "amazon": return product.retailers?.some(([name]) => name === "Amazon India");
     case "flipkart": return product.retailers?.some(([name]) => name === "Flipkart");
@@ -267,7 +270,7 @@ function updateCatalog() {
 }
 
 function externalLinks(entries) {
-  return '<div class="source-links">' + entries.map(([label, url]) => '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a>').join("") + '</div>';
+  return '<div class="source-links">' + entries.map(([label, url]) => '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a>').join("") + '</div>';
 }
 
 function breadcrumb(label, brandId) {
@@ -281,10 +284,11 @@ function renderProduct(product) {
     '<div class="info-box"><h2>Gamzug sample listing</h2><p>Fictional product created for the storefront demonstration.</p></div>';
   const imageNote = product.imageKind === "manufacturer" ? "Manufacturer product image." :
     product.imageKind === "sample" ? "Sample image for this product family." : product.cover ? "Illustrative cover." : "Illustrative product image.";
+  const imageDescription = product.imageCredit ? externalLinks([product.imageCredit]) : '<p class="note">' + imageNote + '</p>';
   main.innerHTML = '<section class="page frame">' + breadcrumb(product.brandId ? product.name : product.department, product.brandId) + '<div class="detail-layout">' +
-    '<div class="detail-media">' + imageFor(product, true) + '<p class="note">' + imageNote + '</p></div>' +
+    '<div class="detail-media">' + imageFor(product, true) + imageDescription + '</div>' +
     '<div class="detail-copy">' + badgeFor(product) + '<h1 class="page-heading">' + escapeHtml(product.name) +
-    '</h1><p class="product-description">' + escapeHtml(product.description) + '</p><p>Gamzug price</p><div class="price detail-price">' + money.format(product.price) + '</div>' +
+    '</h1><p class="product-description">' + escapeHtml(product.description) + '</p><p>Gamzug demo price</p><div class="price detail-price">' + money.format(product.price) + '</div>' +
     '<div class="detail-actions"><button type="button" class="button primary" data-action="add" data-id="' + product.id + '">' + icon("bag") + 'Add to cart</button>' + savedButton(product, false) + '</div>' + specifications + '</div></div></section>';
 }
 
